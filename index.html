@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>azizbekai.uz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #070707;
+      --bg2: #0c0c0c;
+      --panel: rgba(255,255,255,.06);
+      --panel-2: rgba(255,255,255,.08);
+      --border: rgba(255,255,255,.10);
+      --text: #f4f4f4;
+      --muted: rgba(244,244,244,.70);
+      --green: #00ff9d;
+      --green2: #1ef39a;
+      --warm: #d7b17a;
+      --shadow: 0 24px 80px rgba(0,0,0,.55);
+      --radius: 30px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(0,255,157,.12), transparent 24%),
+        radial-gradient(circle at 80% 10%, rgba(215,177,122,.14), transparent 24%),
+        radial-gradient(circle at 65% 85%, rgba(255,255,255,.06), transparent 30%),
+        linear-gradient(180deg, #050505 0%, #0a0a0a 48%, #050505 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.75), transparent 85%);
+      z-index: 0;
+    }
+
+    .cursor-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.10) 30%, rgba(255,255,255,0.04) 52%, transparent 72%);
+      filter: blur(2px);
+      opacity: 0.9;
+      transition: transform 0.08s linear;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 36px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(7,7,7,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 0;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo .me {
+      color: var(--green);
+      text-shadow: 0 0 18px rgba(0,255,157,.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.72);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .96rem;
+      position: relative;
+      transition: .28s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0%;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--green);
+      transition: .3s ease;
+      box-shadow: 0 0 14px rgba(0,255,157,.45);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      color: #07110d;
+      background: linear-gradient(135deg, var(--green), #b1ffe4);
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 16px 40px rgba(0,255,157,.18);
+      transition: .3s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 130px 0 90px;
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.75);
+      font-size: 12px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(0,255,157,.9);
+      animation: pulse 1.7s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: .55; }
+    }
+
+    .hero-content h1 {
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: .94;
+      letter-spacing: -0.06em;
+      margin-bottom: 20px;
+      max-width: 10ch;
+    }
+
+    .highlight {
+      background: linear-gradient(90deg, #ffffff 0%, var(--green) 52%, #b9f4ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .typing-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .typing {
+      font-size: 1.08rem;
+      color: var(--green);
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid var(--green);
+      width: 0;
+      animation: typing 3.8s steps(34, end) forwards, blink .8s step-end infinite;
+      text-shadow: 0 0 18px rgba(0,255,157,.18);
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 19ch; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .status-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,157,.18);
+      background: rgba(0,255,157,.08);
+      color: #cffff0;
+      font-size: .92rem;
+    }
+
+    .bio {
+      max-width: 680px;
+      margin-bottom: 34px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: .32s ease;
+      border: 1px solid transparent;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--green), #b8ffe6);
+      color: #07110d;
+      box-shadow: 0 18px 48px rgba(0,255,157,.18);
+    }
+
+    .secondary {
+      background: rgba(255,255,255,.05);
+      color: #fff;
+      border-color: rgba(255,255,255,.12);
+    }
+
+    .primary:hover,
+    .secondary:hover {
+      transform: translateY(-4px);
+    }
+
+    .stats {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 680px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      transition: .3s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,255,157,.18);
+    }
+
+    .stat .label {
+      font-size: .76rem;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      color: rgba(255,255,255,.42);
+      margin-bottom: 10px;
+    }
+
+    .stat .value {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .image-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 16px;
+      border-radius: 34px;
+      background: #000;
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 25px 90px rgba(0,0,0,.58);
+      position: relative;
+      overflow: hidden;
+      transition: .45s ease;
+      transform-style: preserve-3d;
+    }
+
+    .image-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(0,255,157,.13), transparent 28%),
+        radial-gradient(circle at 90% 90%, rgba(215,177,122,.11), transparent 28%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .image-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(0,255,157,.18);
+      box-shadow: 0 30px 100px rgba(0,0,0,.68);
+    }
+
+    .hero-image img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 26px;
+      position: relative;
+      z-index: 1;
+      filter: grayscale(100%) contrast(1.08) brightness(.88);
+      transition: .55s ease;
+    }
+
+    .image-card:hover img {
+      filter: grayscale(0%) contrast(1.02) brightness(1);
+      transform: scale(1.02);
+    }
+
+    .floating-badge {
+      position: absolute;
+      z-index: 2;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(7,7,7,.72);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      animation: float 5.2s ease-in-out infinite;
+    }
+
+    .badge-top {
+      top: 18px;
+      left: -14px;
+    }
+
+    .badge-bottom {
+      bottom: 18px;
+      right: -14px;
+      animation-delay: 1s;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about-grid,
+    .contact-grid,
+    .projects-grid {
+      margin-top: 34px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1.04fr .96fr;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-top: 16px;
+      font-size: 1.02rem;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      transition: .3s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,255,157,.18);
+      background: rgba(255,255,255,.08);
+    }
+
+    .mini-card .k {
+      font-size: .74rem;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      color: rgba(255,255,255,.42);
+      margin-bottom: 8px;
+    }
+
+    .mini-card .v {
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .skills-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skill {
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      transition: .35s ease;
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,255,157,.2);
+      box-shadow: 0 16px 50px rgba(0,255,157,.08);
+    }
+
+    .skill .name {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,.08);
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), #b8fff0);
+      box-shadow: 0 0 20px rgba(0,255,157,.28);
+    }
+
+    .timeline {
+      margin-top: 34px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 22px 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      transition: .3s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(215,177,122,.20);
+    }
+
+    .timeline-year {
+      color: var(--green);
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .9rem;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* YANGI LOYIHA KARTALARI UCHUN CHIROYLI DIZAYN */
+    .project {
+      padding: 0;
+      border-radius: 28px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: all .4s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .project:hover {
+      transform: translateY(-12px) scale(1.03);
+      border-color: rgba(0,255,157,.35);
+      box-shadow: 0 30px 80px rgba(0,255,157,.18);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: all .5s ease;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .project:hover .project-img {
+      transform: scale(1.06);
+    }
+
+    .project-content {
+      padding: 24px 26px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project h3 {
+      font-size: 1.32rem;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: .82rem;
+      background: rgba(0,255,157,.10);
+      color: #d9fff0;
+      border: 1px solid rgba(0,255,157,.18);
+      font-weight: 600;
+    }
+
+    .project::after {
+      content: "→";
+      position: absolute;
+      bottom: 26px;
+      right: 26px;
+      font-size: 1.8rem;
+      color: var(--green);
+      opacity: 0;
+      transition: all .4s ease;
+    }
+
+    .project:hover::after {
+      opacity: 1;
+      transform: translateX(6px);
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .contact-list {
+      margin-top: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #fff;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(11,16,34,.82);
+      color: #fff;
+      outline: none;
+      font: inherit;
+      transition: .3s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: rgba(0,255,157,.35);
+      box-shadow: 0 0 0 4px rgba(0,255,157,.08);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .send {
+      cursor: pointer;
+      border: none;
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.02);
+      color: rgba(255,255,255,.45);
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 118px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .nav-links {
+        gap: 16px;
+        justify-content: flex-start;
+      }
+
+      .hero {
+        padding-top: 155px;
+      }
+
+      .stats,
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .project {
+        min-height: auto;
+      }
+
+      .project-img {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-bg" id="cursorBg"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo">azizbekai<span class="me">.uz</span></a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a href="#contact" class="nav-cta">Bog‘lanish</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div class="hero-content fade-in">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          PERSONAL PORTFOLIO
+        </div>
+
+        <h1>Salom, men <span class="highlight">Azmatov Azizbek</span></h1>
+
+        <div class="typing-wrap">
+          <p class="typing">02.08.2008 • Uzbekistan</p>
+          <span class="status-pill">UI / Frontend / AI / Creative</span>
+        </div>
+
+        <p class="bio">
+          Men texnologiyalarga qiziqadigan, o‘qiyotgan va doimiy ravishda yangi narsalarni o‘rganayotgan yosh dasturchiman.
+          Toza kod yozish, zamonaviy dizayn va ijodiy loyihalar bilan shug‘ullanishni yaxshi ko‘raman.
+        </p>
+
+        <div class="buttons">
+          <a href="#" class="btn primary">CV yuklab olish</a>
+          <a href="mailto:azizbek@example.com" class="btn secondary">Bog‘lanish</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="label">Tug‘ilgan sana</div>
+            <div class="value">02.08.2008</div>
+          </div>
+          <div class="stat">
+            <div class="label">Yashash joyi</div>
+            <div class="value">Uzbekistan</div>
+          </div>
+          <div class="stat">
+            <div class="label">Status</div>
+            <div class="value">Student / Developer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image fade-in">
+        <div class="image-card">
+          <div class="floating-badge badge-top">✦</div>
+          <div class="floating-badge badge-bottom">𝓐𝔃𝓲𝔃𝓫𝓮𝓴</div>
+          <img src="XCmxq.jpg" alt="Azmatov Azizbek">
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="fade-in">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        ABOUT ME
+      </div>
+      <h2 class="section-title">O‘zim haqimda qisqacha</h2>
+      <p class="section-subtitle">
+        Bu sahifa sizning shaxsiy brendingiz uchun tayyorlangan. U dark premium uslubda, chiroyli va zamonaviy ko‘rinadi.
+      </p>
+
+      <div class="about-grid">
+        <div class="card about-text">
+          <p>
+            Men Azmatov Azizbek, 02.08.2008 yilda tug‘ilganman va Uzbekistan’da yashayman.
+            Men front-end dizayn, animatsiya va chiroyli interfeyslar yaratishga qiziqaman.
+          </p>
+          <p>
+            Maqsadim — oddiy emas, esda qoladigan va juda chiroyli personal sayt yaratish.
+            Shu sahifa aynan shu uslubda ishlab chiqildi.
+          </p>
+        </div>
+
+        <div class="about-list">
+          <div class="mini-card">
+            <div class="k">Name</div>
+            <div class="v">Azmatov Azizbek</div>
+          </div>
+          <div class="mini-card">
+            <div class="k">Birth date</div>
+            <div class="v">02.08.2008</div>
+          </div>
+          <div class="mini-card">
+            <div class="k">Country</div>
+            <div class="v">Uzbekistan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="fade-in">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        SKILLS
+      </div>
+      <h2 class="section-title">Nimalarni bilaman</h2>
+      <p class="section-subtitle">
+        Bu foizlar dizayn uchun qo‘yilgan va sahifaga professional ko‘rinish beradi.
+      </p>
+
+      <div class="skills-grid">
+        <div class="skill">
+          <div class="name"><span>HTML</span><span>95%</span></div>
+          <div class="bar"><span style="width:95%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="name"><span>CSS</span><span>92%</span></div>
+          <div class="bar"><span style="width:92%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="name"><span>JavaScript</span><span>88%</span></div>
+          <div class="bar"><span style="width:88%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="name"><span>React</span><span>80%</span></div>
+          <div class="bar"><span style="width:80%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="name"><span>Tailwind</span><span>90%</span></div>
+          <div class="bar"><span style="width:90%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="name"><span>UI/UX</span><span>85%</span></div>
+          <div class="bar"><span style="width:85%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="name"><span>Motion</span><span>75%</span></div>
+          <div class="bar"><span style="width:75%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="name"><span>Clean Code</span><span>88%</span></div>
+          <div class="bar"><span style="width:88%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="name"><span>AI</span><span>100%</span></div>
+          <div class="bar"><span style="width:100%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YANGILANGAN LOYIHA BO‘LIMI -->
+    <section id="projects" class="fade-in">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        MENING XIZMATLARIM
+      </div>
+      <h2 class="section-title">Mening loyihalarim</h2>
+      <p class="section-subtitle">
+        Quyidagi 3 ta loyihani to‘liq o‘zim kodladim va dizayn qildim. Har bir rasm ustiga bosganingizda loyihaga o‘tadi!
+      </p>
+
+      <div class="projects-grid">
+
+        <!-- 1-loyiha: Hotel -->
+        <a href="https://dezyshorts4-hub.github.io/mehmoxona_band_qilish_UI/" target="_blank" class="project">
+          <img src="https://s3.envato.com/files/260681105/01_hotella_html_Preview.__large_preview.png" alt="Mehmoxona band qilish UI" class="project-img">
+          <div class="project-content">
+            <div>
+              <h3>Mehmoxona band qilish UI</h3>
+              <p>Luxury mehmonxona bron qilish platformasi. Zamonaviy, qulay va chiroyli interfeys.</p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">UI/UX</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JS</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2-loyiha: O‘quv kursi -->
+        <a href="https://dezyshorts4-hub.github.io/sensorika_JS-DOM-/" target="_blank" class="project">
+          <img src="https://i.ytimg.com/vi/Aqn2OpBDoYQ/maxresdefault.jpg" alt="Sensorika o‘quv kursi sayti" class="project-img">
+          <div class="project-content">
+            <div>
+              <h3>Sensorika — O‘quv kursi</h3>
+              <p>Interaktiv o‘quv platformasi. JS va DOM bilan yaratilgan zamonaviy kurs sayti.</p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">JS</span>
+              <span class="tag">DOM</span>
+              <span class="tag">Frontend</span>
+              <span class="tag">Education</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3-loyiha: Fastfood Pizza -->
+        <a href="https://dezyshorts4-hub.github.io/Fiery-Pizza/" target="_blank" class="project">
+          <img src="https://s3.envato.com/files/554609905/Theme%20Preview.__large_preview.jpg" alt="Fiery Pizza fastfood sayti" class="project-img">
+          <div class="project-content">
+            <div>
+              <h3>Fiery Pizza</h3>
+              <p>Tez ovqat yetkazib berish sayti. Pizzalar uchun jonli va jozibali dizayn.</p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">UI/UX</span>
+              <span class="tag">Food</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="fade-in">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        TIMELINE
+      </div>
+      <h2 class="section-title">Qisqa yo‘l xaritasi</h2>
+      <p class="section-subtitle">
+        Bu bo‘lim sizning o‘sish yo‘lingizni chiroyli va sodda uslubda ko‘rsatadi.
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2026</div>
+          <div>
+            <h3>Personal growth</h3>
+            <p>Men o‘zimni yanada kuchliroq dizayn va kod orqali ifodalash ustida ishlayapman.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2025</div>
+          <div>
+            <h3>Portfolio start</h3>
+            <p>Shaxsiy sahifamni zamonaviy ko‘rinishda yaratishni boshladim.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div>
+            <h3>Learning phase</h3>
+            <p>Frontend, animatsiya va toza interfeyslar bo‘yicha tajriba yig‘dim.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="fade-in">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        CONTACT
+      </div>
+      <h2 class="section-title">Menga bog‘lanish</h2>
+      <p class="section-subtitle">
+        Bu qismni keyin telefon, email yoki ijtimoiy tarmoqlaringiz bilan to‘ldirishingiz mumkin.
+      </p>
+
+      <div class="contact-grid">
+        <div class="card contact-card">
+          <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Aloqa ma’lumotlari</h3>
+          <p>Shaxsiy ma’lumotlaringizni shu yerga kiriting.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span>📍 Uzbekistan</span>
+              <span>Location</span>
+            </div>
+            <div class="contact-item">
+              <span>✉ azizbek@example.com</span>
+              <span>Email</span>
+            </div>
+            <div class="contact-item">
+              <span>🔗 @manuchehr.me</span>
+              <span>Social</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <form onsubmit="event.preventDefault(); alert('Xabar yuborildi!');">
+            <input type="text" placeholder="Ismingiz" value="Azmatov Azizbek" />
+            <input type="email" placeholder="Email" />
+            <textarea placeholder="Xabaringiz..."></textarea>
+            <button class="btn primary send" type="submit">Xabar yuborish</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Manuchehr.me • Azmatov Azizbek
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const elements = document.querySelectorAll(".fade-in");
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach((el) => observer.observe(el));
+
+      const cursorBg = document.getElementById("cursorBg");
+
+      document.addEventListener("mousemove", (e) => {
+        cursorBg.style.left = e.clientX + "px";
+        cursorBg.style.top = e.clientY + "px";
+      });
+    });
+  </script>
+</body>
+</html>
